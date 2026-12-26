@@ -1,0 +1,17 @@
+metric,value
+total_valid_orders,19
+revenue_orders,15
+completed_orders,14
+pending_orders,1
+cancelled_orders,2
+returned_orders,2
+returned_policy,exclude
+duplicate_orders_skipped,2
+invalid_rows_reported,11
+total_units_sold,44
+gross_sales,1212.79
+discounts,94.50
+net_sales,1118.29
+returned_net_sales_reference,219.00
+average_order_value,74.55
+reconciled,yes
