@@ -1,0 +1,80 @@
+SECTION,EXECUTIVE SUMMARY
+metric,value
+total_valid_orders,19
+revenue_orders,15
+completed_orders,14
+pending_orders,1
+cancelled_orders,2
+returned_orders,2
+returned_policy,exclude
+duplicate_orders_skipped,2
+invalid_rows_reported,11
+total_units_sold,44
+gross_sales,1212.79
+discounts,94.50
+net_sales,1118.29
+returned_net_sales_reference,219.00
+average_order_value,74.55
+reconciled,yes
+
+SECTION,TOP 5 PRODUCTS BY NET SALES
+product,total_orders,revenue_orders,cancelled_orders,returned_orders,pending_orders,units_sold,gross_sales,discounts,net_sales,returned_net_sales
+Mechanical Keyboard,2,2,0,0,0,3,269.97,15.00,254.97,0.00
+Bluetooth Speaker,2,2,0,0,0,3,179.85,22.00,157.85,0.00
+Notebook Set,2,2,0,0,0,15,142.50,7.50,135.00,0.00
+Noise Cancelling Headphones,2,1,0,1,1,1,149.00,20.00,129.00,139.00
+Ceramic Coffee Mug,2,2,0,0,0,10,120.00,6.00,114.00,0.00
+
+SECTION,SUMMARY BY MONTH
+order_month,total_orders,revenue_orders,cancelled_orders,returned_orders,pending_orders,units_sold,gross_sales,discounts,net_sales,returned_net_sales
+2026-10,8,6,1,1,0,15,346.44,21.00,325.44,80.00
+2026-11,8,7,1,0,1,17,651.45,56.50,594.95,0.00
+2026-12,3,2,0,1,0,12,214.90,17.00,197.90,139.00
+
+SECTION,SUMMARY BY CATEGORY
+category,total_orders,revenue_orders,cancelled_orders,returned_orders,pending_orders,units_sold,gross_sales,discounts,net_sales,returned_net_sales
+Electronics,9,8,0,1,1,13,765.29,71.00,694.29,139.00
+Home & Kitchen,4,3,0,1,0,11,162.50,6.00,156.50,80.00
+Stationery,2,2,0,0,0,15,142.50,7.50,135.00,0.00
+Fitness,4,2,2,0,0,5,142.50,10.00,132.50,0.00
+
+SECTION,SUMMARY BY PRODUCT
+product,total_orders,revenue_orders,cancelled_orders,returned_orders,pending_orders,units_sold,gross_sales,discounts,net_sales,returned_net_sales
+Mechanical Keyboard,2,2,0,0,0,3,269.97,15.00,254.97,0.00
+Bluetooth Speaker,2,2,0,0,0,3,179.85,22.00,157.85,0.00
+Notebook Set,2,2,0,0,0,15,142.50,7.50,135.00,0.00
+Noise Cancelling Headphones,2,1,0,1,1,1,149.00,20.00,129.00,139.00
+Ceramic Coffee Mug,2,2,0,0,0,10,120.00,6.00,114.00,0.00
+Yoga Mat,2,1,1,0,0,3,105.00,10.00,95.00,0.00
+USB-C Hub,1,1,0,0,0,3,89.97,9.00,80.97,0.00
+Wireless Mouse,2,2,0,0,0,3,76.50,5.00,71.50,0.00
+Standing Desk Lamp,2,1,0,1,0,1,42.50,0.00,42.50,80.00
+Running Bottle,2,1,1,0,0,2,37.50,0.00,37.50,0.00
+
+SECTION,SUMMARY BY DAY
+order_date,total_orders,revenue_orders,cancelled_orders,returned_orders,pending_orders,units_sold,gross_sales,discounts,net_sales,returned_net_sales
+2026-10-02,1,1,0,0,0,2,51.00,5.00,46.00,0.00
+2026-10-05,2,2,0,0,0,5,137.99,4.00,133.99,0.00
+2026-10-12,1,0,1,0,0,0,0.00,0.00,0.00,0.00
+2026-10-15,1,1,0,0,0,1,25.50,0.00,25.50,0.00
+2026-10-18,1,1,0,0,0,1,59.95,10.00,49.95,0.00
+2026-10-22,1,1,0,0,0,6,72.00,2.00,70.00,0.00
+2026-10-24,1,0,0,1,0,0,0.00,0.00,0.00,80.00
+2026-11-01,1,1,0,0,0,3,89.97,9.00,80.97,0.00
+2026-11-03,1,1,0,0,0,1,42.50,0.00,42.50,0.00
+2026-11-04,1,1,0,0,0,2,37.50,0.00,37.50,0.00
+2026-11-09,1,1,0,0,0,5,47.50,2.50,45.00,0.00
+2026-11-11,1,1,0,0,0,2,179.98,15.00,164.98,0.00
+2026-11-14,1,1,0,0,1,1,149.00,20.00,129.00,0.00
+2026-11-20,1,1,0,0,0,3,105.00,10.00,95.00,0.00
+2026-11-25,1,0,1,0,0,0,0.00,0.00,0.00,0.00
+2026-12-01,1,1,0,0,0,2,119.90,12.00,107.90,0.00
+2026-12-03,1,0,0,1,0,0,0.00,0.00,0.00,139.00
+2026-12-05,1,1,0,0,0,10,95.00,5.00,90.00,0.00
+
+SECTION,DATA QUALITY SUMMARY
+files_discovered,4
+files_processed,2
+files_skipped,2
+invalid_rows_reported,11
+duplicate_orders_skipped,2
