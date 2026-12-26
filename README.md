@@ -95,6 +95,21 @@ python run_pipeline.py --input data/raw --output output --no-charts --no-pandas
 python -m unittest discover -s tests -v
 ```
 
+### Launch the secure local web dashboard
+```powershell
+python run_web.py
+```
+Then open **http://127.0.0.1:8000** in your browser and sign in with `admin` and the auto-generated session password printed in the terminal (or set `SALES_WEB_USER` / `SALES_WEB_PASSWORD` first).
+
+Built-in web security features:
+- `scrypt` password hashing (never stores plaintext passwords)
+- `HttpOnly` + `SameSite=Strict` CSPRNG session cookies
+- Per-session CSRF token validation (`X-CSRF-Token`, constant-time comparison)
+- Login rate limiting (lockout after 5 failed attempts)
+- Strict HTTP security headers (`Content-Security-Policy`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `Cache-Control: no-store`)
+- Safe DOM rendering (zero `innerHTML` with untrusted CSV values)
+- Strict `.csv` upload allowlist, 5 MB/file cap, isolated temp workspaces, and allowlisted report downloads
+
 ### Optional dependencies
 Core processing requires only Python's standard library. For stretch features:
 ```powershell
