@@ -1,0 +1,21 @@
+[project]
+name = "sales-reporting-tool"
+version = "1.0.0"
+description = "Repeatable sales CSV cleaning, validation, Decimal aggregation, and management reporting tool."
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+analytics = ["pandas>=2.0", "matplotlib>=3.7"]
+excel = ["openpyxl>=3.1"]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+sales-report = "sales_reporter.cli:main"
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
