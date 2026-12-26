@@ -1,0 +1,20 @@
+order_id,order_date,order_month,product,category,quantity,unit_price,discount,gross_sales,net_sales,order_status,revenue_included,source_file,source_row
+ORD-1001,2026-10-02,2026-10,Wireless Mouse,Electronics,2,25.50,5.00,51.00,46.00,completed,yes,marketplace_a_orders.csv,2
+ORD-1002,2026-10-05,2026-10,Mechanical Keyboard,Electronics,1,89.99,0.00,89.99,89.99,completed,yes,marketplace_a_orders.csv,3
+ORD-1003,2026-10-05,2026-10,Ceramic Coffee Mug,Home & Kitchen,4,12.00,4.00,48.00,44.00,completed,yes,marketplace_a_orders.csv,4
+ORD-1004,2026-10-12,2026-10,Yoga Mat,Fitness,1,35.00,0.00,35.00,35.00,cancelled,no,marketplace_a_orders.csv,5
+ORD-2001,2026-10-15,2026-10,Wireless Mouse,Electronics,1,25.50,0.00,25.50,25.50,completed,yes,marketplace_b_orders.csv,2
+ORD-1005,2026-10-18,2026-10,Bluetooth Speaker,Electronics,1,59.95,10.00,59.95,49.95,completed,yes,marketplace_a_orders.csv,6
+ORD-2002,2026-10-22,2026-10,Ceramic Coffee Mug,Home & Kitchen,6,12.00,2.00,72.00,70.00,completed,yes,marketplace_b_orders.csv,3
+ORD-1006,2026-10-24,2026-10,Standing Desk Lamp,Home & Kitchen,2,42.50,5.00,85.00,80.00,returned,no,marketplace_a_orders.csv,7
+ORD-1007,2026-11-01,2026-11,USB-C Hub,Electronics,3,29.99,9.00,89.97,80.97,completed,yes,marketplace_a_orders.csv,8
+ORD-2003,2026-11-03,2026-11,Standing Desk Lamp,Home & Kitchen,1,42.50,0.00,42.50,42.50,completed,yes,marketplace_b_orders.csv,4
+ORD-1008,2026-11-04,2026-11,Running Bottle,Fitness,2,18.75,0.00,37.50,37.50,completed,yes,marketplace_a_orders.csv,9
+ORD-1009,2026-11-09,2026-11,Notebook Set,Stationery,5,9.50,2.50,47.50,45.00,completed,yes,marketplace_a_orders.csv,10
+ORD-2004,2026-11-11,2026-11,Mechanical Keyboard,Electronics,2,89.99,15.00,179.98,164.98,completed,yes,marketplace_b_orders.csv,5
+ORD-1010,2026-11-14,2026-11,Noise Cancelling Headphones,Electronics,1,149.00,20.00,149.00,129.00,pending,yes,marketplace_a_orders.csv,11
+ORD-2005,2026-11-20,2026-11,Yoga Mat,Fitness,3,35.00,10.00,105.00,95.00,completed,yes,marketplace_b_orders.csv,6
+ORD-2006,2026-11-25,2026-11,Running Bottle,Fitness,4,18.75,5.00,75.00,70.00,cancelled,no,marketplace_b_orders.csv,7
+ORD-2007,2026-12-01,2026-12,Bluetooth Speaker,Electronics,2,59.95,12.00,119.90,107.90,completed,yes,marketplace_b_orders.csv,8
+ORD-2008,2026-12-03,2026-12,Noise Cancelling Headphones,Electronics,1,149.00,10.00,149.00,139.00,returned,no,marketplace_b_orders.csv,9
+ORD-2009,2026-12-05,2026-12,Notebook Set,Stationery,10,9.50,5.00,95.00,90.00,completed,yes,marketplace_b_orders.csv,10
