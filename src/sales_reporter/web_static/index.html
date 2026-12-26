@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sales Data Analysis &amp; Reporting — Secure Portal</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- LOGIN VIEW -->
+  <section id="login-view" class="auth-screen">
+    <div class="auth-card">
+      <div class="brand-row">
+        <div class="brand-mark">SR</div>
+        <div>
+          <h1>Sales Reporting Portal</h1>
+          <p class="muted">Secure CSV Cleaning, Validation &amp; Analytics</p>
+        </div>
+      </div>
+
+      <form id="login-form" autocomplete="off">
+        <div class="field">
+          <label for="username">Username</label>
+          <input id="username" name="username" type="text" required value="admin" autocomplete="username" />
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" required placeholder="Enter session password" autocomplete="current-password" />
+        </div>
+        <div id="login-error" class="alert alert-error hidden" role="alert"></div>
+        <button id="login-btn" type="submit" class="btn btn-primary btn-block">Sign In Securely</button>
+      </form>
+
+      <div class="security-pills">
+        <span class="pill">scrypt Hash</span>
+        <span class="pill">HttpOnly Cookie</span>
+        <span class="pill">CSRF Guard</span>
+        <span class="pill">CSP Strict</span>
+        <span class="pill">Rate Limited</span>
+      </div>
+      <p class="hint">
+        Check the terminal running <code>python run_web.py</code> for your session password, or set
+        <code>SALES_WEB_PASSWORD</code> before starting.
+      </p>
+    </div>
+  </section>
+
+  <!-- DASHBOARD VIEW -->
+  <div id="app-view" class="app-shell hidden">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand-mark small">SR</div>
+        <div>
+          <h2>Sales Reporting Dashboard</h2>
+          <p id="source-label" class="muted small">Loading report...</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span class="status-badge secure">Secure Session</span>
+        <span id="user-badge" class="user-badge">admin</span>
+        <button id="logout-btn" type="button" class="btn btn-ghost">Logout</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Upload & Controls Card -->
+      <section class="panel control-panel">
+        <div class="control-header">
+          <div>
+            <h3>Run Pipeline on Sales CSV Files</h3>
+            <p class="muted small">
+              Files are validated in an isolated temporary workspace. Raw files in <code>data/raw/</code> are never modified.
+            </p>
+          </div>
+          <div class="options-row">
+            <label class="inline-field">
+              <span>Date Order</span>
+              <select id="date-order">
+                <option value="dmy">DD/MM/YYYY (DMY)</option>
+                <option value="mdy">MM/DD/YYYY (MDY)</option>
+              </select>
+            </label>
+            <label class="inline-field">
+              <span>Returned Orders</span>
+              <select id="returned-policy">
+                <option value="exclude">Exclude (Default)</option>
+                <option value="include">Include in Revenue</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="upload-row">
+          <label id="drop-zone" class="drop-zone" for="csv-input">
+            <input id="csv-input" type="file" accept=".csv" multiple />
+            <span id="drop-label">Drop CSV files here or click to browse (max 5 MB each)</span>
+          </label>
+          <div class="action-buttons">
+            <button id="upload-run-btn" type="button" class="btn btn-primary" disabled>Upload &amp; Process</button>
+            <button id="sample-run-btn" type="button" class="btn btn-secondary">Run Sample Data</button>
+          </div>
+        </div>
+
+        <div id="action-banner" class="alert hidden" role="status"></div>
+      </section>
+
+      <!-- KPI Cards -->
+      <section id="kpi-grid" class="kpi-grid"></section>
+
+      <!-- Tabs -->
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-tab="overview" role="tab">Overview &amp; Charts</button>
+        <button class="tab" data-tab="top5" role="tab">Top 5 Products</button>
+        <button class="tab" data-tab="month" role="tab">By Month</button>
+        <button class="tab" data-tab="category" role="tab">By Category</button>
+        <button class="tab" data-tab="product" role="tab">By Product</button>
+        <button class="tab" data-tab="day" role="tab">By Day</button>
+        <button class="tab" data-tab="quality" role="tab">Errors &amp; Duplicates</button>
+        <button class="tab" data-tab="cleaned" role="tab">Cleaned Orders</button>
+        <button class="tab" data-tab="downloads" role="tab">Downloads</button>
+      </nav>
+
+      <!-- Tab Panels -->
+      <section id="tab-overview" class="tab-panel active">
+        <div class="charts-grid">
+          <div class="panel chart-card">
+            <h3>Monthly Sales (Gross vs Net)</h3>
+            <img id="chart-monthly" class="chart-img hidden" alt="Monthly Sales Summary chart" />
+            <p id="chart-monthly-empty" class="muted">Chart not available (install matplotlib and re-run).</p>
+          </div>
+          <div class="panel chart-card">
+            <h3>Category Contribution</h3>
+            <img id="chart-category" class="chart-img hidden" alt="Category Contribution chart" />
+            <p id="chart-category-empty" class="muted">Chart not available (install matplotlib and re-run).</p>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Pure-Python Decimal vs pandas Parity Check</h3>
+          <div id="pandas-table-wrap" class="table-wrap"></div>
+        </div>
+      </section>
+
+      <section id="tab-top5" class="tab-panel">
+        <div class="panel">
+          <h3>Top 5 Products by Net Sales</h3>
+          <div id="top5-table-wrap" class="table-wrap"></div>
+        </div>
+      </section>
+
+      <section id="tab-month" class="tab-panel">
+        <div class="panel">
+          <h3>Monthly Summary</h3>
+          <div id="month-table-wrap" class="table-wrap"></div>
+        </div>
+      </section>
+
+      <section id="tab-category" class="tab-panel">
+        <div class="panel">
+          <h3>Category Summary</h3>
+          <div id="category-table-wrap" class="table-wrap"></div>
+        </div>
+      </section>
+
+      <section id="tab-product" class="tab-panel">
+        <div class="panel">
+          <h3>Product Summary</h3>
+          <div id="product-table-wrap" class="table-wrap"></div>
+        </div>
+      </section>
+
+      <section id="tab-day" class="tab-panel">
+        <div class="panel">
+          <h3>Daily Summary</h3>
+          <div id="day-table-wrap" class="table-wrap"></div>
+        </div>
+      </section>
+
+      <section id="tab-quality" class="tab-panel">
+        <div class="panel">
+          <h3>Validation Error Report</h3>
+          <div id="errors-table-wrap" class="table-wrap"></div>
+        </div>
+        <div class="panel">
+          <h3>Duplicate Order ID Report</h3>
+          <div id="duplicates-table-wrap" class="table-wrap"></div>
+        </div>
+      </section>
+
+      <section id="tab-cleaned" class="tab-panel">
+        <div class="panel">
+          <div class="panel-header-inline">
+            <h3>Cleaned &amp; Deduplicated Orders</h3>
+            <input id="cleaned-search" type="search" class="search-input" placeholder="Filter by ID, product, category, status..." />
+          </div>
+          <div id="cleaned-table-wrap" class="table-wrap"></div>
+        </div>
+      </section>
+
+      <section id="tab-downloads" class="tab-panel">
+        <div class="panel">
+          <h3>Download Generated Reports</h3>
+          <p class="muted small">All downloads are served through a strict server-side allowlist with <code>nosniff</code> headers.</p>
+          <div id="downloads-grid" class="downloads-grid"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
