@@ -1,0 +1,8 @@
+2026-12-26 23:21:18,177 | INFO     | sales_reporter.pipeline | Processing file: bad_headers.csv
+2026-12-26 23:21:18,178 | WARNING  | sales_reporter.pipeline | Skipping bad_headers.csv - Missing required columns: order_id, order_date, category, quantity, unit_price, discount, order_status
+2026-12-26 23:21:18,178 | INFO     | sales_reporter.pipeline | Processing file: empty_file.csv
+2026-12-26 23:21:18,179 | WARNING  | sales_reporter.pipeline | Skipping empty file: empty_file.csv
+2026-12-26 23:21:18,180 | INFO     | sales_reporter.pipeline | Processing file: marketplace_a_orders.csv
+2026-12-26 23:21:18,209 | INFO     | sales_reporter.pipeline | Processing file: marketplace_b_orders.csv
+2026-12-26 23:21:20,635 | INFO     | sales_reporter.exporter | openpyxl not installed; skipping Excel (.xlsx) export (CSV management_report.csv created).
+2026-12-26 23:21:23,648 | INFO     | sales_reporter.pipeline | Pipeline complete: files=2 processed/2 skipped, valid=19, duplicates=2, errors=11, net_sales=1118.29, reconciled=yes
