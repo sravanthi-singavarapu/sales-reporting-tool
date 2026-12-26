@@ -12,6 +12,7 @@ dev = ["pytest>=7.0"]
 
 [project.scripts]
 sales-report = "sales_reporter.cli:main"
+sales-web = "sales_reporter.web:main"
 
 [build-system]
 requires = ["setuptools>=68.0"]
