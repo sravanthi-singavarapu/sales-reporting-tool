@@ -1,0 +1,6 @@
+metric,pure_python_decimal,pandas_value,difference,matches
+gross_sales,1212.79,1212.79,0.00,yes
+discounts,94.50,94.50,0.00,yes
+net_sales,1118.29,1118.29,0.00,yes
+revenue_orders,15,15,0,yes
+total_units_sold,44,44,0,yes
