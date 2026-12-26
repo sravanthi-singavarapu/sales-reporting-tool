@@ -1,0 +1,4 @@
+order_month,total_orders,revenue_orders,cancelled_orders,returned_orders,pending_orders,units_sold,gross_sales,discounts,net_sales,returned_net_sales
+2026-10,8,6,1,1,0,15,346.44,21.00,325.44,80.00
+2026-11,8,7,1,0,1,17,651.45,56.50,594.95,0.00
+2026-12,3,2,0,1,0,12,214.90,17.00,197.90,139.00
