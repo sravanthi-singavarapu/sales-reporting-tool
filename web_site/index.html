@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sales Data Analysis &amp; Reporting — Secure Web App</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand-mark">SR</div>
+        <div>
+          <h1>Sales Reporting Studio</h1>
+          <p id="source-label" class="muted small">Ready — loading sample marketplace dataset</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span class="status-badge secure">HTTPS + Local-Only Processing</span>
+        <span class="status-badge info">Zero Server Upload</span>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Upload & Controls Panel -->
+      <section class="panel control-panel">
+        <div class="control-header">
+          <div>
+            <h2>Import &amp; Analyze Sales CSV Files</h2>
+            <p class="muted small">
+              Your CSV files are cleaned, validated, deduplicated, and aggregated <strong>100% inside your browser</strong> using exact integer-cent math (zero floating-point drift). Your data never leaves your device.
+            </p>
+          </div>
+          <div class="options-row">
+            <label class="inline-field">
+              <span>Date Order</span>
+              <select id="date-order">
+                <option value="dmy">DD/MM/YYYY (DMY)</option>
+                <option value="mdy">MM/DD/YYYY (MDY)</option>
+              </select>
+            </label>
+            <label class="inline-field">
+              <span>Returned Orders</span>
+              <select id="returned-policy">
+                <option value="exclude">Exclude (Default)</option>
+                <option value="include">Include in Revenue</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="upload-row">
+          <label id="drop-zone" class="drop-zone" for="csv-input">
+            <input id="csv-input" type="file" accept=".csv" multiple />
+            <span id="drop-label">Drop one or more marketplace .csv files here, or click to browse</span>
+          </label>
+          <div class="action-buttons">
+            <button id="process-btn" type="button" class="btn btn-primary" disabled>Process Uploaded CSVs</button>
+            <button id="sample-btn" type="button" class="btn btn-secondary">Load Sample Data</button>
+          </div>
+        </div>
+
+        <div id="action-banner" class="alert hidden" role="status"></div>
+      </section>
+
+      <!-- KPI Cards -->
+      <section id="kpi-grid" class="kpi-grid"></section>
+
+      <!-- Tabs -->
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-tab="overview" role="tab">Overview &amp; Charts</button>
+        <button class="tab" data-tab="top5" role="tab">Top 5 Products</button>
+        <button class="tab" data-tab="month" role="tab">By Month</button>
+        <button class="tab" data-tab="category" role="tab">By Category</button>
+        <button class="tab" data-tab="product" role="tab">By Product</button>
+        <button class="tab" data-tab="day" role="tab">By Day</button>
+        <button class="tab" data-tab="quality" role="tab">Errors &amp; Duplicates</button>
+        <button class="tab" data-tab="cleaned" role="tab">Cleaned Orders</button>
+        <button class="tab" data-tab="downloads" role="tab">Downloads</button>
+      </nav>
+
+      <!-- Tab Panels -->
+      <section id="tab-overview" class="tab-panel active">
+        <div class="charts-grid">
+          <div class="panel chart-card">
+            <h3>Monthly Sales (Gross vs Net)</h3>
+            <canvas id="chart-monthly" width="600" height="320"></canvas>
+          </div>
+          <div class="panel chart-card">
+            <h3>Category Net Sales Contribution</h3>
+            <canvas id="chart-category" width="600" height="320"></canvas>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Accounting &amp; Security Policies</h3>
+          <div class="policy-grid">
+            <div class="policy-box">
+              <strong>Exact Cent Rounding</strong>
+              <p class="muted small">All money uses exact integer cents with half-up rounding, preventing IEEE 754 floating-point errors.</p>
+            </div>
+            <div class="policy-box">
+              <strong>Cancelled &amp; Returned Orders</strong>
+              <p class="muted small">Cancelled orders are always excluded from revenue. Returned orders are excluded by default and tracked separately as a reference total.</p>
+            </div>
+            <div class="policy-box">
+              <strong>Duplicate Protection</strong>
+              <p class="muted small">Duplicate Order IDs across or within files are skipped after the first valid row and listed in the Duplicate Report.</p>
+            </div>
+            <div class="policy-box">
+              <strong>Browser-Only Security</strong>
+              <p class="muted small">Strict CSP, HSTS, X-Frame-Options: DENY, XSS-safe DOM rendering (zero innerHTML), and zero server-side data retention.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-top5" class="tab-panel">
+        <div class="panel">
+          <h3>Top 5 Products by Net Sales</h3>
+          <div id="top5-table-wrap" class="table-wrap"></div>
+        </div>
+      </section>
+
+      <section id="tab-month" class="tab-panel">
+        <div class="panel">
+          <h3>Monthly Summary</h3>
+          <div id="month-table-wrap" class="table-wrap"></div>
+        </div>
+      </section>
+
+      <section id="tab-category" class="tab-panel">
+        <div class="panel">
+          <h3>Category Summary</h3>
+          <div id="category-table-wrap" class="table-wrap"></div>
+        </div>
+      </section>
+
+      <section id="tab-product" class="tab-panel">
+        <div class="panel">
+          <h3>Product Summary</h3>
+          <div id="product-table-wrap" class="table-wrap"></div>
+        </div>
+      </section>
+
+      <section id="tab-day" class="tab-panel">
+        <div class="panel">
+          <h3>Daily Summary</h3>
+          <div id="day-table-wrap" class="table-wrap"></div>
+        </div>
+      </section>
+
+      <section id="tab-quality" class="tab-panel">
+        <div class="panel">
+          <h3>Validation Error Report</h3>
+          <div id="errors-table-wrap" class="table-wrap"></div>
+        </div>
+        <div class="panel">
+          <h3>Duplicate Order ID Report</h3>
+          <div id="duplicates-table-wrap" class="table-wrap"></div>
+        </div>
+      </section>
+
+      <section id="tab-cleaned" class="tab-panel">
+        <div class="panel">
+          <div class="panel-header-inline">
+            <h3>Cleaned &amp; Deduplicated Orders</h3>
+            <input id="cleaned-search" type="search" class="search-input" placeholder="Filter by ID, product, category, status..." />
+          </div>
+          <div id="cleaned-table-wrap" class="table-wrap"></div>
+        </div>
+      </section>
+
+      <section id="tab-downloads" class="tab-panel">
+        <div class="panel">
+          <h3>Download Generated Reports</h3>
+          <p class="muted small">All reports are generated dynamically in memory as UTF-8 CSV files with instant download.</p>
+          <div id="downloads-grid" class="downloads-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Sales Data Analysis &amp; Reporting Tool</span>
+      <span class="muted">·</span>
+      <a href="https://github.com/sravanthi-singavarapu/sales-reporting-tool" target="_blank" rel="noopener noreferrer">View Python Source on GitHub</a>
+    </footer>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
