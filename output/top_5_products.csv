@@ -1,0 +1,6 @@
+product,total_orders,revenue_orders,cancelled_orders,returned_orders,pending_orders,units_sold,gross_sales,discounts,net_sales,returned_net_sales
+Mechanical Keyboard,2,2,0,0,0,3,269.97,15.00,254.97,0.00
+Bluetooth Speaker,2,2,0,0,0,3,179.85,22.00,157.85,0.00
+Notebook Set,2,2,0,0,0,15,142.50,7.50,135.00,0.00
+Noise Cancelling Headphones,2,1,0,1,1,1,149.00,20.00,129.00,139.00
+Ceramic Coffee Mug,2,2,0,0,0,10,120.00,6.00,114.00,0.00
